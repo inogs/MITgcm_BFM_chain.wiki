@@ -73,7 +73,7 @@ With this configuration script, the user must set some variables and run some co
 * PYTHON3_PATH: the path of a valid python3 interpreter. It is used just to create virtual environment, the interpreter included in this environment will be used.
 
 ## Functions
-* mit_mkdir <dir>: creates the directory <dir> with all its parents and checks for the success;
+* `mit_mkdir <dir>`: creates the directory `<dir>` with all its parents and checks for the success;
 * symlink_if_not_present <path> <link>: symbolic links the <path> to <link> if <link> is not already present. If it is so, the function does nothing. If <path> it not present, it returns an error state;
 * clone_or_update <git_link> <path> <branch>: if <path> is not present, it clones the <git_link> repo to <path> checking out branch <branch> (notice: if <path> is present it does nothing, the 'update' part has still to be implemented);
 * download_and_unpack <url> <path> <filename> <extraction_dir>: downloads file at <url> placing it to <path>/<filename>. Then it creates the directory <extraction_dir> and extracts the contents to it. If some step fail, the function returns an error status;
@@ -81,52 +81,52 @@ With this configuration script, the user must set some variables and run some co
 Note that all the functions above are idempotent up to an upgrade coming from online repositories. This means that a script containing these function can be safely executed n times without spoiling the setup.
 
 ## Commands
-Although the exact command depends on the specific machine (i.e., modules to load, particular env variable to set) the structure of the file is the following:
-`# env variable section`
-`mit_batch_prex "export LD_LIBRARY_PATH=${MIT_LIBDIR}:${MIT_NETCDF_PATH}:${LD_LIBRARY_PATH}"`
-`mit_batch_prex "mit_mkdir $MIT_BINDIR"`
-`# symlink section`
-`mit_batch_prex "symlink_if_not_present $MIT_DATE_PATH $MIT_BINDIR/date"`
-`mit_batch_prex "symlink_if_not_present $MIT_NCKS_PATH $MIT_BINDIR/ncks"`
-`mit_batch_prex "symlink_if_not_present $MIT_NCFTPGET_PATH $MIT_BINDIR/ncftpget"`
-`mit_batch_prex "symlink_if_not_present $MITGCMUV_PATH $MIT_BINDIR/mitgcmuv"`
-`# git section`
-`mit_batch_prex "clone_or_update $MIT_BITSEA_REPO $MIT_BITSEA $MIT_BITSEA_BRANCH"`
-`mit_batch_prex "clone_or_update $MIT_POSTPROC_REPO $MIT_POSTPROCDIR $MIT_POSTPROC_BRANCH"`
-`mit_batch_prex "clone_or_update $MIT_BC_IC_REPO $MIT_BC_IC_FROM_OGSTM_DIR $MIT_BC_IC_BRANCH"`
-`# motuclient section`
-`mit_batch_prex "download_and_unpack $MIT_MOTUCLIENT_URL $MIT_BINDIR motuclient.tar.gz $MOTUCLIENT_UNPACK_DIR"`
-`mit_batch_prex "symlink_if_not_present $MOTUCLIENT_UNPACK_DIR/src/python $MIT_BINDIR/motuclient-python"`
-`# python3 section`
-`mit_batch_prex "set_python_environment $PYTHON3_PATH $MIT_HOME/requirements.txt"`
-`# module section`
-`# ad libitum`
+Although the exact command depends on the specific machine (i.e., modules to load, particular env variable to set) the structure of the file is the following:<br />
+`# env variable section`<br />
+`mit_batch_prex "export LD_LIBRARY_PATH=${MIT_LIBDIR}:${MIT_NETCDF_PATH}:${LD_LIBRARY_PATH}"`<br />
+`mit_batch_prex "mit_mkdir $MIT_BINDIR"`<br />
+`# symlink section`<br />
+`mit_batch_prex "symlink_if_not_present $MIT_DATE_PATH $MIT_BINDIR/date"`<br />
+`mit_batch_prex "symlink_if_not_present $MIT_NCKS_PATH $MIT_BINDIR/ncks"`<br />
+`mit_batch_prex "symlink_if_not_present $MIT_NCFTPGET_PATH $MIT_BINDIR/ncftpget"`<br />
+`mit_batch_prex "symlink_if_not_present $MITGCMUV_PATH $MIT_BINDIR/mitgcmuv"`<br />
+`# git section`<br />
+`mit_batch_prex "clone_or_update $MIT_BITSEA_REPO $MIT_BITSEA $MIT_BITSEA_BRANCH"`<br />
+`mit_batch_prex "clone_or_update $MIT_POSTPROC_REPO $MIT_POSTPROCDIR $MIT_POSTPROC_BRANCH"`<br />
+`mit_batch_prex "clone_or_update $MIT_BC_IC_REPO $MIT_BC_IC_FROM_OGSTM_DIR $MIT_BC_IC_BRANCH"`<br />
+`# motuclient section`<br />
+`mit_batch_prex "download_and_unpack $MIT_MOTUCLIENT_URL $MIT_BINDIR motuclient.tar.gz $MOTUCLIENT_UNPACK_DIR"`<br />
+`mit_batch_prex "symlink_if_not_present $MOTUCLIENT_UNPACK_DIR/src/python $MIT_BINDIR/motuclient-python"`<br />
+`# python3 section`<br />
+`mit_batch_prex "set_python_environment $PYTHON3_PATH $MIT_HOME/requirements.txt"`<br />
+`# module section`<br />
+`# ad libitum`<br />
 After setting `mit_profile__machine.src_inc`, create a script (e.g., `chain_env.sh`) with the following content (export and alias).
-NOTE: given the example below, you could put it in `/yourpath/`.
+NOTE: given the example below, you could put it in `/yourpath/`.<br />
  
-`-------------------------------------------------------`
-`# MIT_HOME is your MITgcm_BFM_chain directory, the root of the git repository`
-`export MIT_HOME=/yourpath/MITgcm_BFM_chain`
-`# your machine name`
-`export MIT_HOSTNAME=fluxus`
-`# your work-launch (e.g., "scratch" area) directory in a parallel filesystem`
-`export MIT_WORKDIR=/yourpath/WORK`
-`export MIT_VERSION_NUMBER=1`
-`export MIT_STAGE=devel`
-`alias mitcd="cd $MIT_HOME ; pwd"`
-`-------------------------------------------------------`
-Then do:
-`source chain_env.sh`
-`cd $MIT_HOME/bin/src`
-For a first check that everything works, compile and install all the scripts:
-`make`
-`make install`
-Add a line referring to your `mit_profile__<yourmachinename>.inc` in the SCRIPTS list of the Makefile (`$MIT_HOME/bin/src/Makefile`) and perform another (updated) installation:
-`make`
-`make install`
-Once the job scheduler options are set (consult your IT manager for these details), you can launch your model run (with bulletin date: 19/10/2021, as an example).
-`cd $MIT_HOME/bin`
-`./mit_start.ksh --pass --job-multiple --force --try-resume --without-kill  --rundate 20211019`
+`-------------------------------------------------------`<br />
+`# MIT_HOME is your MITgcm_BFM_chain directory, the root of the git repository`<br />
+`export MIT_HOME=/yourpath/MITgcm_BFM_chain`<br />
+`# your machine name`<br />
+`export MIT_HOSTNAME=fluxus`<br />
+`# your work-launch (e.g., "scratch" area) directory in a parallel filesystem`<br />
+`export MIT_WORKDIR=/yourpath/WORK`<br />
+`export MIT_VERSION_NUMBER=1`<br />
+`export MIT_STAGE=devel`<br />
+`alias mitcd="cd $MIT_HOME ; pwd"`<br />
+`-------------------------------------------------------`<br />
+Then do:<br />
+`source chain_env.sh`<br />
+`cd $MIT_HOME/bin/src`<br />
+For a first check that everything works, compile and install all the scripts:<br />
+`make`<br />
+`make install`<br />
+Add a line referring to your `mit_profile__<yourmachinename>.inc` in the SCRIPTS list of the Makefile (`$MIT_HOME/bin/src/Makefile`) and perform another (updated) installation:<br />
+`make`<br />
+`make install`<br />
+Once the job scheduler options are set (consult your IT manager for these details), you can launch your model run (with bulletin date: 19/10/2021, as an example).<br />
+`cd $MIT_HOME/bin`<br />
+`./mit_start.ksh --pass --job-multiple --force --try-resume --without-kill  --rundate 20211019`<br />
 `mit_start.ksh` generates the log directory, where the single jobs and/or the single executables can be submitted or launched one by one for each of the three “stages” of a forecast run: preprocessing, model run, postprocessing.<br />
 To conclude, the compilation phase will produce an executable (MITgcm-BFM) called mitgcmuv. For running the model:<br />
 ### option 1 - full operational chain
