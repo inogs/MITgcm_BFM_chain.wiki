@@ -59,7 +59,7 @@ The executable (`mitgcmuv`) is in `$PWD/MITGCM_BUILD`.<br />
 # Instructions to install the operational chain
 In this section we describe the main dependencies in the code pipeline and we provide a primer for the production workflow, from the download of the code to the installation of the chain.<br />
 Clone the operational chain from the GitHub repository.<br />
-`git clone git@github.com:inogs/MITgcm_BFM_chain.git`
+`git clone git@github.com:inogs/MITgcm_BFM_chain.git`<br />
 The installation of the chain relies on the script called `mit_setup_chain.ksh`. In order to run it, the user must set properly the `mit_profile__machine.src_inc`, where machine is the name of the host, as set up in the `MIT_HOSTNAME` variable.<br />
 With this configuration script, the user must set some variables and run some commands, depending on the machine used (i.e., the available computing facility). The structure of this file is explained below, so that the user/installer can configure it without difficulties.
 
@@ -103,7 +103,7 @@ Although the exact command depends on the specific machine (i.e., modules to loa
 `# ad libitum`<br />
 After setting `mit_profile__machine.src_inc`, create a script (e.g., `chain_env.sh`) with the following content (export and alias).
 NOTE: given the example below, you could put it in `/yourpath/`.<br />
- 
+
 `-------------------------------------------------------`<br />
 `# MIT_HOME is your MITgcm_BFM_chain directory, the root of the git repository`<br />
 `export MIT_HOME=/yourpath/MITgcm_BFM_chain`<br />
@@ -128,10 +128,13 @@ Once the job scheduler options are set (consult your IT manager for these detail
 `cd $MIT_HOME/bin`<br />
 `./mit_start.ksh --pass --job-multiple --force --try-resume --without-kill  --rundate 20211019`<br />
 `mit_start.ksh` generates the log directory, where the single jobs and/or the single executables can be submitted or launched one by one for each of the three “stages” of a forecast run: preprocessing, model run, postprocessing.<br />
+
 To conclude, the compilation phase will produce an executable (MITgcm-BFM) called mitgcmuv. For running the model:<br />
+
 ### option 1 - full operational chain
 mit_start.ksh should run the whole model chain (if there are no setup/runtime errors). The job produced by mit_start.ksh (which needs the machine-specific scheduler options) will look for the MITgcm-BFM executable located in $MIT_HOME/HOST/$MIT_HOSTNAME/bin/ (together with the other executables: date, ncks...).
 The executable can be renamed "mitgcmuv_<number_of_cores>", where the number of cores is specified in mit_mpi__intelmpi.src_inc.
+
 ### option 2 - test simulation
 copy the mitgcmuv executable in your run directory and run the simulation using a customized job for your local scheduler.
  
@@ -152,8 +155,8 @@ NetCDF products can be also stored on specific web services, like the THREDDS se
 Figure 4 - Example of model output stored on a dedicated THREDDS server and visible through the “preview” tools available. 
 
 # References
-Campin, J.-M.; Heimbach, P.; Losch, M.; Forget, G.; edhill3; Adcroft, A.; amolod; Menemenlis, D.; dfer22; Hill, C.; et al. MITgcm/MITgcm: mid 2020 version; Zenodo, 2020
-Cossarini, G.; Querin, S.; Solidoro, C.; Sannino, G.; Lazzari, P.; Di Biagio, V.; Bolzon, G. Development of BFMCOUPLER (v1.0), the coupling scheme that links the MITgcm and BFM models for ocean biogeochemistry simulations. Geosci. Model Dev. 2017, 10, 1423–1445, doi:10.5194/gmd-10-1423-2017
-Marshall, J.; Adcroft, A.; Hill, C.; Perelman, L.; Heisey, C. A finite-volume, incompressible Navier Stokes model for studies of the ocean on parallel computers. J. Geophys. Res. Oceans 1997, 102, 5753–5766, doi:10.1029/96JC02775
-Silvestri, C.; Bruschi, A.; Calace, N.; Cossarini, G.; Angelis, R.D.; Biagio, V.D.; Giua, N.; Saccomandi, F.; Peleggi, M.; Querin, S.; et al. CADEAU project - final report. 2020, 4399279 Bytes, doi:10.6084/M9.FIGSHARE.12666905.V1
-Vichi, M.; Lovato, T.; Lazzari, P.; Cossarini, G.; Gutierrez Mlot, E.; Mattia, G.; Masina, S.; McKiver, W.J.; Pinardi, N.; Solidoro, C.; et al. The Biogeochemical Flux Model (BFM): Equation Description and User Manual. BFM version 5.1; BFM Consortium, 2015
+Campin, J.-M.; Heimbach, P.; Losch, M.; Forget, G.; edhill3; Adcroft, A.; amolod; Menemenlis, D.; dfer22; Hill, C.; et al. MITgcm/MITgcm: mid 2020 version; Zenodo, 2020<br />
+Cossarini, G.; Querin, S.; Solidoro, C.; Sannino, G.; Lazzari, P.; Di Biagio, V.; Bolzon, G. Development of BFMCOUPLER (v1.0), the coupling scheme that links the MITgcm and BFM models for ocean biogeochemistry simulations. Geosci. Model Dev. 2017, 10, 1423–1445, doi:10.5194/gmd-10-1423-2017<br />
+Marshall, J.; Adcroft, A.; Hill, C.; Perelman, L.; Heisey, C. A finite-volume, incompressible Navier Stokes model for studies of the ocean on parallel computers. J. Geophys. Res. Oceans 1997, 102, 5753–5766, doi:10.1029/96JC02775<br />
+Silvestri, C.; Bruschi, A.; Calace, N.; Cossarini, G.; Angelis, R.D.; Biagio, V.D.; Giua, N.; Saccomandi, F.; Peleggi, M.; Querin, S.; et al. CADEAU project - final report. 2020, 4399279 Bytes, doi:10.6084/M9.FIGSHARE.12666905.V1<br />
+Vichi, M.; Lovato, T.; Lazzari, P.; Cossarini, G.; Gutierrez Mlot, E.; Mattia, G.; Masina, S.; McKiver, W.J.; Pinardi, N.; Solidoro, C.; et al. The Biogeochemical Flux Model (BFM): Equation Description and User Manual. BFM version 5.1; BFM Consortium, 2015<br />
