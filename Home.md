@@ -139,14 +139,14 @@ copy the `mitgcmuv` executable in your run directory and run the simulation usin
 # Model output
 Model output is dumped in the native MITgcm format, in png images or in NetCDF products, organized in the same way as the CMS modelling products for the Mediterranean Sea. Figure 3 shows an example of model output published on a dedicated web page (https://medeaf.ogs.it/adriatic).<br />
 <br />
-<img height="500" alt="CHL" src="https://user-images.githubusercontent.com/48959301/206018191-e1a2f469-6412-4477-9d59-be7d05560ef9.png">
-<img height="500" alt="valid_SST" src="https://user-images.githubusercontent.com/48959301/206018168-3f4144ff-53f4-453a-bdc5-acece2608605.png"><br />
+<img height="450" alt="CHL" src="https://user-images.githubusercontent.com/48959301/206018191-e1a2f469-6412-4477-9d59-be7d05560ef9.png">
+<img height="450" alt="valid_SST" src="https://user-images.githubusercontent.com/48959301/206018168-3f4144ff-53f4-453a-bdc5-acece2608605.png"><br />
 Figure 3 - Examples of model output published on dedicated web pages: chlorophyll forecast fields (left) and SST comparisons with satellite data (right).<br />
 
 NetCDF products can be also stored on specific web services, like the THREDDS server shown in Figure 4.<br />
 
-<img height="450" alt="TDS" src="https://user-images.githubusercontent.com/48959301/206018507-c5bcbd28-9648-439c-a2a5-518040a7366a.png">
-<img height="450" alt="TDS_Godiva" src="https://user-images.githubusercontent.com/48959301/206018497-b42f1ab7-14e9-47f8-986e-1df26ac4eb04.png"><br />
+<img height="400" alt="TDS" src="https://user-images.githubusercontent.com/48959301/206018507-c5bcbd28-9648-439c-a2a5-518040a7366a.png">
+<img height="400" alt="TDS_Godiva" src="https://user-images.githubusercontent.com/48959301/206018497-b42f1ab7-14e9-47f8-986e-1df26ac4eb04.png"><br />
 Figure 4 - Example of model output stored on a dedicated THREDDS server and visible through the “preview” tools available.<br />
 
 # References
